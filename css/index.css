@@ -1,0 +1,138 @@
+/* תמונות מתחלפות */
+#div1 {
+  border: 1px solid rgb(244, 219, 136);
+  background-image: url("../images/image/תמונה 1.jpg"); /* תמונת רקע ראשונית */
+  width: 100%; /* רוחב מלא */
+  height: 900px;
+  background-size: 100% 100%; /*קובע את גודל התמונה       */
+  animation: anim1 ease-in-out 10s infinite; /* אנימציה להחלפת תמונות */
+}
+
+@keyframes anim1 {
+  0% {
+    background-image: url("../images/תמונה 1.jpg");
+  }
+
+  25% {
+    background-image: url("../images/תמונה 2.jpg");
+  }
+
+  50% {
+    background-image: url("../images/תמונה 3.jpg");
+  }
+
+  75% {
+    background-image: url("../images/תמונה 4.jpg");
+  }
+
+  100% {
+    background-image: url("../images/תמונה 5.jpg");
+  }
+}
+
+/* --- התאמה למסכים קטנים --- */
+@media (max-width: 768px) {
+  #div1 {
+    height: 500px;
+  }
+}
+
+/*עיצוב כותרת ותמונה מאחורי הכותרת*/
+.title {
+  color: aliceblue;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 40px;
+  font-weight: bold; /*   מדגיש את הטקסט */
+  padding: 10px; /*מוסיף רווח פינימי מסביב לכותרת */
+  text-align: center;
+  margin: 20px; /*מוסיף רווח חיצוני מחוץ לכותרת */
+  background-image: url("../images/title.png"); /* תמונת רקע לכותרת */
+  background-size: 150px;
+  background-repeat: no-repeat; /* מונע חזרה של תמונת הרקע */
+  background-position: center bottom; /*ממקם את תמונת הרקע במרכז   */
+}
+
+/* --- התאמה למסכים קטנים --- */
+@media (max-width: 768px) {
+  .title {
+    font-size: 24px;
+    background-size: 100px;
+  }
+}
+/*עיצוב הטקסט אודות ואירועים*/
+.text {
+  max-width: 900px; /* מגביל את רוחב הטקסט */
+  text-align: center;
+  line-height: 1.5; /* גובה שורות */
+  font-size: 20px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  color: aliceblue;
+  margin: 20px auto; /* רווח חיצוני ומרכז */
+}
+/* --- התאמה למסכים קטנים --- */
+@media (max-width: 768px) {
+  .text {
+    font-size: 16px;
+    margin: 10px; /* רווח מופחת */
+  }
+}
+/*עיצוב תמונות בצידי האודות  */
+.side.image {
+  width: 400px;
+  height: auto; /* התאמת גובה התמונה באופן יחסי */
+  border-radius: 10px; /* פינות מעוגלות לתמונה */
+  display: inline-block; /* שומר את התמונה כאלמנט שניתן לעבוד איתו */
+  transition: transform 0.5s ease-in-out; /*   האורך של האנימציה יהיה 0.5 שניות */
+  border: 2px solid rgb(244, 219, 136);
+}
+
+.side.image:hover {
+  transform: scale(1.1); /* כאשר העכבר על התמונה, היא תגדל  */
+}
+/* --- התאמה למסכים קטנים --- */
+@media (max-width: 768px) {
+  .side.image {
+    width: 50%;
+  }
+}
+
+/* עיצוב תמונות בצידי האירועים  */
+.side2.image {
+  width: 400px;
+  height: 400px;
+  border-radius: 10px; /* פינות מעוגלות לתמונה */
+  display: inline-block; /* שומר את התמונה כאלמנט שניתן לעבוד איתו */
+  transition: transform 0.5s ease-in-out; /*   האורך של האנימציה יהיה 0.5 שניות */
+  border: 2px solid rgb(244, 219, 136);
+}
+
+.side2.image:hover {
+  transform: scale(1.1); /* כאשר העכבר על התמונה, היא תגדל */
+}
+/* --- התאמה למסכים קטנים --- */
+@media (max-width: 768px) {
+  .side2.image {
+    width: 50%;
+    height: auto; /* התאמה אוטומטית לגובה */
+  }
+}
+/*flexbox לתמונות ביחד עם הטקסט*/
+
+.lang {
+  display: flex; /* מסדר את האלמנטים בשורה */
+  justify-content: center; /* ממרכז את התוכן */
+  align-items: center; /* מיישר אנכית */
+  gap: 20px; /* רווח בין האלמנטים */
+  background-color: black;
+  color: white;
+  padding: 20px;
+}
+/* --- התאמה למסכים קטנים --- */
+@media (max-width: 1127px) {
+  .lang {
+    flex-direction: column; /* פריסה אנכית למסכים קטנים */
+    gap: 10px; /* רווח מופחת */
+  }
+}

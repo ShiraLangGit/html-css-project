@@ -1,0 +1,130 @@
+/* עיצוב טבלת סניפים */
+table {
+  background-color: black;
+  border-collapse: collapse; /* איחוד גבולות התא */
+  width: 60%; /* רוחב הטבלה 60% מהמסך */
+  margin: 0 auto; /*ממקם את הטבלה במרכז הדף */
+}
+
+tr {
+  border-color: white; /* צבע גבול השורות לבן */
+  height: 60px; /* גובה שורות הטבלה */
+  border-width: 2px; /* רוחב גבול השורות */
+}
+
+td,
+th {
+  border-style: groove; /*  יוצר גבול בעל אפקט תלת-ממדי */
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic; /* הכתב נטוי */
+  font-weight: normal; /* עובי הגופן רגיל */
+  text-align: center;
+  color: white;
+  border-color: white;
+  font-size: 20px;
+  border-width: 2px;
+}
+/* עיצוב הכותרות שבטבלה */
+th {
+  color: rgb(165, 132, 42);
+  font-weight: 100px; /* עובי הגופן   */
+  text-shadow: 2px 2px 4px rgba(244, 239, 239, 0.5); /* הצללה לטקסט כותרות */
+}
+/* עיצוב הכותרת */
+caption {
+  margin-bottom: 2%;
+  margin-top: 5%;
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic; /*   הכתב נטוי*/
+  font-weight: bold; /*הכתב מודגש  */
+  text-decoration: underline; /* קו תחתון לכותרת */
+  color: rgb(165, 132, 42);
+  font-size: 30px;
+}
+
+/* עיצוב תמונות סניפים */
+.snif {
+  width: 100%;
+  border-color: white;
+  position: sticky; /* תמונה שתישאר צמודה בעת גלילה */
+  border-radius: 8px; /* קצוות מעוגלים לתמונה */
+}
+
+#gallery {
+  margin-top: 2%;
+  display: grid; /* סידור התמונות בגריד */
+  grid-template-columns: repeat(4, 1fr); /* חילוק לארבע עמודות   */
+}
+
+/* אינימציה תמונות סניפים */
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 100%;
+  right: 0%;
+  background-color: #080808;
+  overflow: hidden; /* חיתוך תוכן החורג מגבולות */
+  width: 100%; /*  רוחב מלא */
+  height: 100%; /* גובה מלא */
+  transition: 0.5s ease; /* אנימציה של  0.5 שניות */
+  border-radius: 8px; /*מעגל פינות */
+}
+
+.snif:hover .overlay {
+  width: 0%; /* רק בעת ריחוף על התמונה */
+  left: 0; /* שינוי המיקום לאפס כדי לחשוף את התמונה */
+}
+
+.text {
+  white-space: nowrap; /* שךא יהיה חיתוך טקסט */
+  color: rgb(165, 132, 42);
+  font-size: 23px;
+  position: absolute;
+  overflow: hidden; /* חיתוך טקסט אם יוצא מגבולות */
+  top: 50%; /* מיקום אנכי במרכז */
+  left: 50%; /* מיקום אופקי במרכז */
+  transform: translate(-50%, -50%); /* תזוזה בכדי למרכז את הטקסט */
+  -ms-transform: translate(-50%, -50%); /* תיקון בדפדפנים ישנים */
+  text-shadow: 2px 2px 4px rgba(244, 239, 239, 0.5); /* הצללה לטקסט */
+}
+/* מדיה קווריז לרספונסיביות */
+@media screen and (max-width: 1024px) {
+  table {
+    width: 90%;
+  }
+  #gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  table {
+    width: 100%;
+  }
+  td,
+  th {
+    font-size: 16px;
+  }
+  caption {
+    font-size: 24px;
+  }
+  #gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media screen and (max-width: 480px) {
+    #gallery {
+      grid-template-columns: repeat(1, 1fr);
+    }
+    td,
+    th {
+      font-size: 14px;
+    }
+    caption {
+      font-size: 20px;
+    }
+    .text {
+      font-size: 18px;
+    }
+  }
+}

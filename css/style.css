@@ -1,0 +1,66 @@
+body {
+  background-color: black;
+  direction: rtl;
+  height: 100%; /* הגובהה של הדף 100%*/
+  margin: 0; /* מבטל את הרווח החיצוני המוגדר כברירת מחדל */
+  padding: 0; /* מבטל את הרווח הפנימי המוגדר כברירת מחדל */
+  overflow-x: hidden; /* מונע גלילה אופקית */
+  margin-bottom: 3%;
+}
+#logo {
+  margin: 15px 10px 15px 10px;
+  position: relative; /* מיקום הלוגו יחסית למיקומים אחרים בדף */
+  z-index: 0;
+}
+header {
+  position: sticky; /* ישאר תמיד דבוק ללמעלה*/
+  top: 0; /*  יישאר תמיד ב חלק העליון של המסך */
+  left: 0; /*יתחיל בצד שמאל של המסך */
+  width: 100%; /*header יתפוס את רוחב המסך */
+  display: flex;
+  flex-direction: column; /* יהיו בסידור אנכי (במקום אופקי) */
+  background-color: black;
+  z-index: 10;
+}
+
+nav {
+  text-align: center;
+  margin-bottom: 0.2%;
+}
+
+/*  עיצוב לחצני העמודים */
+.coll {
+  font-size: 15pt;
+  color: rgb(165, 132, 42);
+  text-shadow: 5px 5px 5px rgba(244, 239, 239, 0.5); /*מוסיף צל*/
+  width: 120pt; /*  רוחב הלחצן */
+  height: 40pt; /*  גובה הלחצן */
+  background-color: black; /* צבע רקע  ללחצן */
+  border: 0.5px solid rgb(244, 219, 136);
+}
+.coll:hover {
+  /*כאשר הלחצן נמצא על לחצן הוא מסמן אותו בלבן ומוסיף קו תחתי*/
+  color: white;
+  text-decoration: underline;
+}
+/* עיצוב הלחצן הראשי */
+.active {
+  color: rgb(244, 219, 136);
+  text-decoration: underline; /* מוסיף קו תחתי  */
+  font-size: 15pt;
+  width: 120pt; /*  רוחב הלחצן */
+  height: 40pt; /*  גובה הלחצן */
+  background-color: black;
+  border: 0.5px solid rgb(244, 219, 136);
+}
+.finish {
+  color: rgb(165, 132, 42);
+}
+footer {
+  background-color: black;
+  color: rgb(165, 132, 42);
+  text-align: center;
+  position: fixed; /* נשאר צמוד למסך גם כשגוללים את הדף */
+  bottom: 0;
+  width: 100%;
+}

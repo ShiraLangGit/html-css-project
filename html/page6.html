@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>צור קשר</title>
+    <!--קישור לדף עיצוב כללי-->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/page6.css" />
+
+    <!--הוספת אייקון-->
+    <link rel="icon" href="../images/אייקון.png" type="image/x-icon" />
+  </head>
+  <body>
+    <header>
+      <!--הוספת לוגו למעלה בעמוד-->
+      <a href="../html/index.html">
+        <img
+          id="logo"
+          src="../images/לוגו.png"
+          alt=""
+          width="385"
+          height="50"
+        />
+      </a>
+      <!--סרגל לחצנים-->
+      <nav>
+        <a href="../html/index.html"
+          ><input type="button" class="coll" value="ראשי"
+        /></a>
+        <a href="index.html#first"
+          ><input type="button" class="coll" value="אודות"
+        /></a>
+        <a href="../html/Page3.html"
+          ><input type="button" class="coll" value="תפריט"
+        /></a>
+        <a href="../html/Page4.html"
+          ><input type="button" class="coll" value="גלריה"
+        /></a>
+        <a href="../html/Page5.html"
+          ><input type="button" class="coll" value="סניפים"
+        /></a>
+        <a href="../html/page6.html"
+          ><input type="button" class="active" value="צור קשר"
+        /></a>
+      </nav>
+    </header>
+    <div id="background">
+      <form action="../html/page7.html" method="post">
+        <h1>צור קשר</h1>
+        <p id="a">
+          אנו מתחייבים ומאמינים שמפאת היותכם לקוחותינו,<br />
+          מגיע לכם את המוצר הטוב ביותר בליווי השירות הטוב ביותר ואנו נשתדל לעשות
+          כן ללא פשרות כבעבר כך בהווה ובעתיד.<br />
+          נשמח לקבל הצעות ייעול/הערות – על מנת שנוכל לעשות כן לשביעות רצונכם.
+        </p>
+        <!-- שדה שם מלא -->
+        <label for="name">שם :</label>
+        <input type="text" id="name" name="name" required />
+
+        <!-- שדה טלפון  -->
+        <label for="phone">טלפון:</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          maxlength="10"
+          minlength="10"
+          required
+        />
+
+        <!-- שדה אימייל -->
+        <label for="email">אימייל:</label>
+        <input type="email" id="email" name="email" required />
+
+        <!-- שדה נושא הפנייה -->
+        <label for="subject">נושא הפנייה:</label>
+        <select id="subject" name="subject" required>
+          <option value="  "></option>
+          <option value=" תלונה ">הזמנת שולחן</option>
+          <option value=" הזמנת משלוחים לאירועים">הזמנת משלוחים</option>
+          <option value="מילה טובה">מילה טובה &#128516;</option>
+          <option value="אחר ">אחר</option>
+        </select>
+        <!-- תפריט נפתח לבחירת סניף -->
+        <label for="branch">בחר סניף:</label>
+        <select id="branch" name="branch" required>
+          <option value=""></option>
+          <option value="Tel-Aviv">תל אביב</option>
+          <option value="Jerusalem">ירושלים</option>
+          <option value="Petah Tikva">פתח תקווה</option>
+          <option value="Rishon LeZion">ראשון לציון</option>
+        </select>
+
+        <!-- אזור טקסט להערות -->
+        <label for="comments">הערות:</label>
+        <textarea
+          id="comments"
+          name="comments"
+          rows="4"
+          placeholder="הקלד כאן את ההערות שלך..."
+        ></textarea>
+
+        <!-- כפתור שליחה -->
+        <button type="submit">שלח</button>
+      </form>
+    </div>
+    <br /><br /><br />
+    <footer>
+      <p class="finish">
+        © שירה לנג S0548468106@gmail.com |<a class="finish" href="#first">
+          אודות
+        </a>
+      </p>
+    </footer>
+  </body>
+</html>

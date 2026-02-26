@@ -1,0 +1,127 @@
+#buttons {
+  text-align: center;
+  position: sticky; /* הופך את האלמנט לדביק (sticky) כאשר הוא מגיע לקצה המסך */
+}
+/* עיצוב לחצני התפריט */
+.food {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 15pt;
+  border: none; /*שהכפתור יהיה ללא מסגרת*/
+  text-align: center;
+  color: rgb(165, 132, 42);
+  text-shadow: 5px 5px 5px rgba(244, 239, 239, 0.5); /*מוסיף צל*/
+  width: 90pt; /*  רוחב הלחצן */
+  height: 40pt; /*  גובה הלחצן */
+  background-color: black;
+  margin-top: 3%;
+}
+.food:hover {
+  /*כאשר הלחצן נמצא על לחצן הוא מסמן אותו בלבן ומוסיף קו תחתי*/
+  color: white;
+  text-decoration: underline;
+}
+#menu {
+  place-items: center;
+  /* width: 100%; */
+  /* מרכז גם אופקית וגם אנכית */
+}
+.orgenization {
+  display: flex;
+
+  margin-top: 3%;
+}
+/* כותרת של הטפריטים*/
+.title2 {
+  max-width: 900%; /* מגביל את רוחב הטקסט */
+  text-align: center;
+  line-height: 1.5; /* גובה שורות */
+  font-size: 300%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  color: aliceblue;
+}
+/* עיצוב תמונות */
+.image {
+  border-radius: 10%; /* הופך את הקצוות לעגולים */
+  display: inline-block; /* שומר את התמונה כאלמנט שניתן לעבוד איתו */
+  transition: transform 0.5s ease-in-out; /*   האורך של האנימציה יהיה 0.5 שניות */
+}
+/* אנמציה לתמונה שהעכבר עומד עליה */
+.image:hover {
+  transform: scale(1.1); /* כאשר העכבר על התמונה, היא תגדל  */
+}
+.twotext {
+  margin-right: 4%;
+  margin-top: 2%;
+}
+/* עיצוב שם המנה */
+.texts {
+  line-height: 1.5; /* גובה שורות */
+  font-size: 150%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  color: aliceblue;
+}
+/* פירוט המנה */
+.texts2 {
+  margin-top: 8%;
+  margin-bottom: 10%;
+  line-height: 1.5; /* גובה שורות */
+  font-size: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  color: aliceblue;
+}
+
+/* עיצוב של המיר של המשקאות */
+.texts4 {
+  margin-top: 0.5%;
+  line-height: 0.5; /* גובה שורות */
+  font-size: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  color: aliceblue;
+}
+
+/* לעיצוב ריספונסיבי */
+@media screen and (max-width: 1000px) {
+  .title2 {
+    font-size: 200%; /* כותרת קטנה יותר   */
+  }
+
+  .food {
+    font-size: 14pt;
+    width: 70pt; /* מקטין את רוחב הכפתור */
+    height: 35pt; /* מקטין את גובה הכפתור */
+  }
+
+  .orgenization {
+    flex-direction: column; /* כל האלמנטים יהיו בערימה אנכית */
+    align-items: center;
+  }
+
+  .texts {
+    font-size: 120%;
+  }
+
+  .texts2 {
+    font-size: 90%;
+  }
+
+  .texts4 {
+    font-size: 80%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .title2 {
+    font-size: 150%;
+  }
+
+  .food {
+    font-size: 12pt;
+    width: 60pt;
+    height: 30pt;
+    margin-top: 2%;
+  }
+}

@@ -1,0 +1,94 @@
+video {
+  object-fit: cover; /*  מתאים את הווידאו שיתפוס את כל האלמט שהוא מוגדר בתוכו */
+  width: 100%;
+  height: 600px;
+  border-color: rgb(165, 132, 42);
+  border: 5px;
+}
+.pair {
+  position: relative; /* מגדיר את המיקום של האלמנט כיחסי  */
+  height: 200px;
+  transform-style: preserve-3d; /* מאפשר לשמור על אפקטים תלת-ממדיים  */
+}
+
+/* כל תמונה בתוך זוג */
+.pair img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; /* מונע את הצגת הצד האחורי של התמונה כשהיא מסתובבת */
+  transition: transform 0.6s, opacity 0.6s; /*  אנימציה במשך 0.6 שניות */
+  transform-style: preserve-3d; /* מאפשר לשמור על אפקטים תלת-ממדיים עבור אלמנטים פנימיים */
+  border: 2px solid;
+  object-fit: cover; /*  מתאים את התמונה שתתפוס את כל האלמט שהיא מוגדרת בתוכו */
+}
+
+.container {
+  padding-top: 5%;
+  display: grid;
+  grid-template-columns: repeat(
+    4,
+    23%
+  ); /* מחלק את הרוחב ל-4 עמודות, כל עמודה  23%  */
+  gap: 20px;
+  right: 3%;
+  position: relative; /* מיקום יחסי של האלמנט */
+  width: 96%;
+}
+
+/* התמונה השנייה שמוסתרת בתחילה */
+.pair img:nth-child(2) {
+  transform: rotateY(180deg); /* סיבוב התמונה ב180 */
+  opacity: 0; /* התמונה השנייה תהיה שקופה בהתחלה */
+}
+
+/* השפעה בעת העברת העכבר - תמונה ראשונה */
+.pair:hover .image:nth-child(1) {
+  transform: rotateY(180deg); /* בעת ריחוף העכבר, התמונה הראשונה תסתובב  ב180 */
+  opacity: 0; /* התמונה הראשונה תהפוך שקופה */
+}
+
+/* השפעה בעת העברת העכבר - תמונה שנייה */
+.pair:hover .image:nth-child(2) {
+  transform: rotateY(0deg); /* התמונה השנייה תסתובב חזרה ל 0 */
+  opacity: 1; /* התמונה השנייה תהיה גלויה */
+}
+@media only screen and (max-width: 600px) {
+  .container {
+    display: grid;
+    grid-template-columns: repeat(1, 100%);
+    gap: 20px;
+    right: 30%;
+    position: relative;
+    width: 70%;
+  }
+
+  .pair img {
+    height: 190px;
+    width: 200px;
+  }
+
+  .image-container {
+    display: inline-block;
+    width: 100%;
+    place-items: center;
+    padding: auto;
+  }
+}
+@media screen and (min-width: 600px) and (max-width: 1200px) {
+  .container {
+    display: grid;
+    grid-template-columns: repeat(2, 37%);
+    gap: 20px;
+    right: 17%;
+    position: relative;
+    width: 80%;
+  }
+
+  .image-container {
+    display: inline-block;
+    width: 100%;
+    place-items: center;
+    padding: auto;
+  }
+}
